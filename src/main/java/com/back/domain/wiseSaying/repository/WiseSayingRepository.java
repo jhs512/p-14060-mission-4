@@ -184,15 +184,19 @@ public class WiseSayingRepository {
     }
 
     private void saveJsonDataFile() {
+        wiseSayings.sort((a, b) -> b.getId() - a.getId());
         StringBuffer sb = new StringBuffer("[\n");
-        for (WiseSaying wiseSaying : wiseSayings) {
-            sb.append("  {\n");
-            sb.append("    \"id\": " + wiseSaying.getId() + ",\n");
-            sb.append("    \"content\": \"" + wiseSaying.getContent() + "\",\n");
-            sb.append("    \"author\": \"" + wiseSaying.getAuthor() + "\"\n");
-            sb.append("  },\n");
+        for(int i = wiseSayings.size() - 1; i >= 0; i--){
+            WiseSaying wiseSaying = wiseSayings.get(i);
+            sb.append("""
+                      {
+                        "id": %d,
+                        "content": "%s",
+                        "author": "%s"
+                      },
+                    """.formatted(wiseSaying.getId(), wiseSaying.getContent(), wiseSaying.getAuthor()));
         }
-        if (sb.charAt(sb.length() - 2) == ',') {
+        if(sb.charAt(sb.length() - 2) == ','){
             sb.deleteCharAt(sb.length() - 2);
         }
         sb.append("]");
@@ -201,7 +205,7 @@ public class WiseSayingRepository {
             byte b[] = sb.toString().getBytes();
             fileOutputStream.write(b);
             fileOutputStream.close();
-        } catch (Exception e) {
+        } catch(Exception e){
             System.out.println(e);
         }
     }
