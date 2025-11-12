@@ -36,7 +36,12 @@ public class WiseSayingController {
     }
 
     public void delete(Rq rq) {
-        wiseSayingService.delete(rq);
-        System.out.println("1번 명언이 삭제되었습니다.");
+        int id = rq.getParamAsInt("id");
+        boolean deleted = wiseSayingService.delete(rq);
+        if (!deleted){
+            System.out.printf("%s번 명언은 존재하지 않습니다.\n",id);
+        }
+        System.out.printf("%s번 명언이 삭제되었습니다.\n",id);
+
     }
 }

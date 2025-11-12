@@ -22,10 +22,13 @@ public class WiseSayingService {
         return wiseSayingRepository.findAll();
     }
 
-    public void delete(Rq rq) {
+    public boolean delete(Rq rq) {
         int id = rq.getParamAsInt("id");
         WiseSaying w = wiseSayingRepository.findWiseSayingById(id);
+        if(w == null){
+            return false;
+        }
         wiseSayingRepository.delete(w);
-
+        return true;
     }
 }
