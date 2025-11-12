@@ -40,4 +40,8 @@ public class WiseSayingService {
         oldW.setContent(newW.getContent());
         //wiseSayingRepository.update(newW);
     }
+
+    public List<WiseSaying> findKeywordList(String keywordType, String keyword) {
+        return wiseSayingRepository.findKeywordList(keywordType,keyword);
+    }
 }

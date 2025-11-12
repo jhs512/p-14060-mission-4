@@ -175,6 +175,7 @@ class AppTest {
                 .contains("2 / 홍길동 / 현재와 자신을 사랑하라.");
 
     }
+
     @Test
     @DisplayName("명언수정")
     void t8() {

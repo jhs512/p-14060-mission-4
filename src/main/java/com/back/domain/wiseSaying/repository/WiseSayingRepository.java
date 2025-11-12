@@ -3,7 +3,9 @@ package com.back.domain.wiseSaying.repository;
 import com.back.domain.wiseSaying.entity.WiseSaying;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class WiseSayingRepository {
     private final List<WiseSaying> wiseSayings = new ArrayList<>();
@@ -14,7 +16,10 @@ public class WiseSayingRepository {
     }
 
     public List<WiseSaying> findAll() {
-        return wiseSayings.reversed();
+        return wiseSayings
+                .stream()
+                .sorted(Comparator.comparing(WiseSaying::getId).reversed())
+                .toList();
     }
 
     public WiseSaying findWiseSayingById(int id) {
@@ -30,4 +35,19 @@ public class WiseSayingRepository {
     }
 
 
+    public List<WiseSaying> findKeywordList(String keywordType, String keyword) {
+        return wiseSayings
+                .stream()
+                .filter(w->{
+                    if (keywordType.equals("content")) {
+                        return w.getContent().contains(keyword);
+                    }else if (keywordType.equals("author")) {
+                        return w.getAuthor().contains(keyword);
+                    }else{
+                        return false;
+                    }
+                })
+                .sorted(Comparator.comparing(WiseSaying::getId).reversed())
+                .toList();
+    }
 }

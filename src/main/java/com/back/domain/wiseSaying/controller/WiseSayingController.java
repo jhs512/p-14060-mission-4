@@ -5,6 +5,7 @@ import com.back.Rq;
 import com.back.domain.wiseSaying.entity.WiseSaying;
 import com.back.domain.wiseSaying.service.WiseSayingService;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -27,9 +28,20 @@ public class WiseSayingController {
         System.out.printf("%d번 명언이 등록되었습니다.\n",w.getId());
     }
 
-    public void findAll() {
+    public void findAll(Rq rq) {
+        String keywordType = rq.getParam("keywordType");
+        String keyword = rq.getParam("keyword");
+        List<WiseSaying> wiseSayings = new ArrayList<>();
+
+        if(!keywordType.isEmpty() && !keyword.isEmpty()){
+            wiseSayings = wiseSayingService.findKeywordList(keywordType,keyword);
+            System.out.printf("검색타입 : %s\n",keywordType);
+            System.out.printf("검색어 : %s\n",keyword);
+        }else{
+            wiseSayings = wiseSayingService.findAll();
+        }
+
         System.out.println("번호 / 작가 / 명언");
-        List<WiseSaying> wiseSayings = wiseSayingService.findAll();
         for (WiseSaying w : wiseSayings){
             System.out.printf("%s / %s / %s",w.getId(),w.getAuthor(),w.getContent());
         }
