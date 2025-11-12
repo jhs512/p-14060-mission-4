@@ -33,6 +33,7 @@ public class WiseSayingController {
         String keyword = rq.getParam("keyword");
         List<WiseSaying> wiseSayings = new ArrayList<>();
 
+
         if(!keywordType.isEmpty() && !keyword.isEmpty()){
             wiseSayings = wiseSayingService.findKeywordList(keywordType,keyword);
             System.out.printf("검색타입 : %s\n",keywordType);
