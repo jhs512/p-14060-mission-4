@@ -175,6 +175,38 @@ class AppTest {
                 .contains("2 / 홍길동 / 현재와 자신을 사랑하라.");
 
     }
+    @Test
+    @DisplayName("명언수정")
+    void t8() {
+        final String out = AppTestRunner.run("""
+                등록
+                현재를 사랑하라.
+                작자미상
+                등록
+                과거에 집착하지 마라.
+                작자미상
+                목록?keywordType=content&keyword=과거
+                목록?keywordType=author&keyword=작자
+                """);
+
+        assertThat(out)
+                .contains("명언 :")
+                .contains("작가 :")
+                .contains("1번 명언이 등록되었습니다.")
+                .contains("명언 :")
+                .contains("작가 :")
+                .contains("2번 명언이 등록되었습니다.")
+                .contains("검색타입 : content")
+                .contains("검색어 : 과거")
+                .contains("번호 / 작가 / 명언")
+                .contains("2 / 작자미상 / 과거에 집착하지 마라.")
+                .contains("검색타입 : author")
+                .contains("검색어 : 작자")
+                .contains("번호 / 작가 / 명언")
+                .contains("2 / 작자미상 / 과거에 집착하지 마라.")
+                .contains("1 / 작자미상 / 현재를 사랑하라.");
+
+    }
 
 
 
