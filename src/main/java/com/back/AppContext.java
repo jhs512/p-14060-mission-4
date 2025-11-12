@@ -15,15 +15,15 @@ public class AppContext {
     public static SystemController systemController;
 
     public static void renew(){
-        scanner = new Scanner(System.in);
-        wiseSayingController = new WiseSayingController();
-        wiseSayingService = new WiseSayingService();
-        wiseSayingRepository = new WiseSayingRepository();
-        systemController = new SystemController();
+        renew(new Scanner(System.in));
 
     }
     public static void renew(Scanner sc){
         scanner = sc;
+        wiseSayingController = new WiseSayingController();
+        wiseSayingService = new WiseSayingService();
+        wiseSayingRepository = new WiseSayingRepository();
+        systemController = new SystemController();
     }
 
 
