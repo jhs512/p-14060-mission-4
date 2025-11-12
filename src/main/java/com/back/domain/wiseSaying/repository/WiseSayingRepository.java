@@ -28,4 +28,6 @@ public class WiseSayingRepository {
     public void delete(WiseSaying w) {
         wiseSayings.removeIf(wiseSaying->wiseSaying.equals(w));
     }
+
+
 }

@@ -37,11 +37,31 @@ public class WiseSayingController {
 
     public void delete(Rq rq) {
         int id = rq.getParamAsInt("id");
-        boolean deleted = wiseSayingService.delete(rq);
+        boolean deleted = wiseSayingService.delete(id);
         if (!deleted){
             System.out.printf("%s번 명언은 존재하지 않습니다.\n",id);
         }
         System.out.printf("%s번 명언이 삭제되었습니다.\n",id);
+
+    }
+
+    public void update(Rq rq) {
+        int id = rq.getParamAsInt("id");
+        WiseSaying w = wiseSayingService.findById(id);
+        if (w == null){
+            System.out.printf("%s번 명언은 존재하지 않습니다.\n",id);
+            return;
+        }
+        System.out.printf("명언(기존) : %s\n",w.getContent());
+        System.out.print("명언 : ");
+        String new_content = sc.nextLine();
+
+        System.out.printf("작가(기존) : %s\n",w.getAuthor());
+        System.out.print("작가 : ");
+        String new_author = sc.nextLine();
+
+        WiseSaying new_w = new WiseSaying(id,new_content,new_author);
+        wiseSayingService.update(w,new_w);
 
     }
 }

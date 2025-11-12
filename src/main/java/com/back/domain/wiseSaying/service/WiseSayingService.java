@@ -22,13 +22,22 @@ public class WiseSayingService {
         return wiseSayingRepository.findAll();
     }
 
-    public boolean delete(Rq rq) {
-        int id = rq.getParamAsInt("id");
+    public boolean delete(int id) {
         WiseSaying w = wiseSayingRepository.findWiseSayingById(id);
         if(w == null){
             return false;
         }
         wiseSayingRepository.delete(w);
         return true;
+    }
+
+    public WiseSaying findById(int id) {
+        return wiseSayingRepository.findWiseSayingById(id);
+    }
+
+    public void update(WiseSaying oldW, WiseSaying newW) {
+        oldW.setAuthor(newW.getAuthor());
+        oldW.setContent(newW.getContent());
+        //wiseSayingRepository.update(newW);
     }
 }
