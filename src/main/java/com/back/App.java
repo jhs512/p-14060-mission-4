@@ -15,23 +15,19 @@ public class App {
 
 
         System.out.println("== 명언 앱 ==");
-
         while(true){
             System.out.print("명령) ");
             String cmd = sc.nextLine().trim();
             Rq rq= new Rq(cmd);
             switch (rq.getCmd()){
-                case "등록":
-                    wiseSayingController.create();
-                case "목록":
-                    System.out.println("ahrfhr");
-                case "삭제":
-                    System.out.println("ahrfhr");
-                case "수정":
-                    System.out.println("");
-                case "종료":
-
+                case "등록"->wiseSayingController.create();
+                case "목록"->{}
+                case "삭제"->{}
+                case "수정"->{}
+                case "종료"->{
+                    systemController.run();
                     return;
+                }
             }
         }
 

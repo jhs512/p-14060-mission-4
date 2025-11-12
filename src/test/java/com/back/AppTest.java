@@ -18,7 +18,7 @@ class AppTest {
     }
     @Test
     @DisplayName("등록시 명언번호가 노출")
-    void t3() {
+    void t2() {
         final String out = AppTestRunner.run("""
                 등록
                 현재를 사랑하라.
@@ -32,7 +32,7 @@ class AppTest {
     }
     @Test
     @DisplayName("등록할때마다 명언번호가 증가")
-    void t4() {
+    void t3() {
         final String out = AppTestRunner.run("""
                 등록
                 현재를 사랑하라.

@@ -3,11 +3,18 @@ package com.back.domain.wiseSaying.controller;
 import com.back.AppContext;
 import com.back.Rq;
 import com.back.domain.wiseSaying.entity.WiseSaying;
+import com.back.domain.wiseSaying.service.WiseSayingService;
 
 import java.util.Scanner;
 
 public class WiseSayingController {
-    private final Scanner sc = AppContext.scanner;
+    private final Scanner sc;
+    private final WiseSayingService wiseSayingService;
+
+    public  WiseSayingController () {
+        sc = AppContext.scanner;
+        wiseSayingService = AppContext.wiseSayingService;
+    }
 
     public void create() {
         System.out.print("명언 :");
@@ -15,8 +22,7 @@ public class WiseSayingController {
 
         System.out.print("작가 :");
         String author = sc.nextLine();
-
-        WiseSaying w = new WiseSaying();
-        System.out.println("1번 명언이 등록되었습니다.");
+        WiseSaying w = wiseSayingService.create(content,author);
+        System.out.printf("%d번 명언이 등록되었습니다.\n",w.getId());
     }
 }

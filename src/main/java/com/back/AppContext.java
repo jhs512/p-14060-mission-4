@@ -20,9 +20,9 @@ public class AppContext {
     }
     public static void renew(Scanner sc){
         scanner = sc;
-        wiseSayingController = new WiseSayingController();
-        wiseSayingService = new WiseSayingService();
         wiseSayingRepository = new WiseSayingRepository();
+        wiseSayingService = new WiseSayingService();
+        wiseSayingController = new WiseSayingController();
         systemController = new SystemController();
     }
 
