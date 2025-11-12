@@ -21,7 +21,7 @@ public class App {
             Rq rq= new Rq(cmd);
             switch (rq.getCmd()){
                 case "등록"->wiseSayingController.create();
-                case "목록"->{}
+                case "목록"->wiseSayingController.findAll();
                 case "삭제"->{}
                 case "수정"->{}
                 case "종료"->{

@@ -5,6 +5,7 @@ import com.back.Rq;
 import com.back.domain.wiseSaying.entity.WiseSaying;
 import com.back.domain.wiseSaying.service.WiseSayingService;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class WiseSayingController {
@@ -24,5 +25,13 @@ public class WiseSayingController {
         String author = sc.nextLine();
         WiseSaying w = wiseSayingService.create(content,author);
         System.out.printf("%d번 명언이 등록되었습니다.\n",w.getId());
+    }
+
+    public void findAll() {
+        System.out.println("번호 / 작가 / 명언");
+        List<WiseSaying> wiseSayings = wiseSayingService.findAll();
+        for (WiseSaying w : wiseSayings){
+            System.out.printf("%s / %s / %s",w.getId(),w.getAuthor(),w.getContent());
+        }
     }
 }
