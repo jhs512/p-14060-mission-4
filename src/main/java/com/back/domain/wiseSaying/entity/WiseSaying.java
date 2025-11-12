@@ -1,13 +1,11 @@
 package com.back.domain.wiseSaying.entity;
 
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
 
 @Getter
 @Setter
 @ToString
+@EqualsAndHashCode
 public class WiseSaying {
     private int id;
     private String content;

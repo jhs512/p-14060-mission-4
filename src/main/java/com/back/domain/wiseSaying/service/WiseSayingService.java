@@ -1,6 +1,7 @@
 package com.back.domain.wiseSaying.service;
 
 import com.back.AppContext;
+import com.back.Rq;
 import com.back.domain.wiseSaying.entity.WiseSaying;
 import com.back.domain.wiseSaying.repository.WiseSayingRepository;
 
@@ -19,5 +20,12 @@ public class WiseSayingService {
 
     public List<WiseSaying> findAll() {
         return wiseSayingRepository.findAll();
+    }
+
+    public void delete(Rq rq) {
+        int id = rq.getParamAsInt("id");
+        WiseSaying w = wiseSayingRepository.findWiseSayingById(id);
+        wiseSayingRepository.delete(w);
+
     }
 }

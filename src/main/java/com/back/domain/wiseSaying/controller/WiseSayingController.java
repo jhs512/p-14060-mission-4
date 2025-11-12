@@ -34,4 +34,9 @@ public class WiseSayingController {
             System.out.printf("%s / %s / %s",w.getId(),w.getAuthor(),w.getContent());
         }
     }
+
+    public void delete(Rq rq) {
+        wiseSayingService.delete(rq);
+        System.out.println("1번 명언이 삭제되었습니다.");
+    }
 }

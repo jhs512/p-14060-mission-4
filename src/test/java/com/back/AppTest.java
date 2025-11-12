@@ -74,10 +74,36 @@ class AppTest {
                 .contains("2번 명언이 등록되었습니다.")
                 .contains("번호 / 작가 / 명언")
                 .contains("2 / 작자미상 / 과거에 집착하지 마라.")
-                .contains("1 / 작자미상 / 현재를 사랑하라.")
-
-
-        ;
+                .contains("1 / 작자미상 / 현재를 사랑하라.");
     }
+
+    @Test
+    @DisplayName("명언삭제")
+    void t5() {
+        final String out = AppTestRunner.run("""
+                등록
+                현재를 사랑하라.
+                작자미상
+                등록
+                과거에 집착하지 마라.
+                작자미상
+                목록
+                삭제?id=1
+                """);
+
+        assertThat(out)
+                .contains("명언 :")
+                .contains("작가 :")
+                .contains("1번 명언이 등록되었습니다.")
+                .contains("명언 :")
+                .contains("작가 :")
+                .contains("2번 명언이 등록되었습니다.")
+                .contains("번호 / 작가 / 명언")
+                .contains("2 / 작자미상 / 과거에 집착하지 마라.")
+                .contains("1 / 작자미상 / 현재를 사랑하라.")
+                .contains("1번 명언이 삭제되었습니다.");
+    }
+
+
 
 }

@@ -16,4 +16,16 @@ public class WiseSayingRepository {
     public List<WiseSaying> findAll() {
         return wiseSayings.reversed();
     }
+
+    public WiseSaying findWiseSayingById(int id) {
+        return wiseSayings
+                .stream()
+                .filter(w->w.getId() == id)
+                .findFirst()
+                .orElse(null);
+    }
+
+    public void delete(WiseSaying w) {
+        wiseSayings.removeIf(wiseSaying->wiseSaying.equals(w));
+    }
 }

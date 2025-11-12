@@ -26,7 +26,7 @@ public class Rq {
                         bits->bits[1].trim()
                 ));
     }
-    public int getParamAsInt(String key, int i) {
+    public int getParamAsInt(String key) {
         return Integer.parseInt(params.getOrDefault(key,"-1"));
     }
     public String getParam(String key){
