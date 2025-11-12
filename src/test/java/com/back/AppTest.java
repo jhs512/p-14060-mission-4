@@ -216,13 +216,13 @@ class AppTest {
     @DisplayName("페이징")
     void t9() {
         String out1 = IntStream.range(1,13)
-                .mapToObj(e->"등록\n 명언%s\n 작자미상%s\n".formatted(e,e))
+                .mapToObj(e->"등록\n명언 %s\n작자미상 %s\n".formatted(e,e))
                 .collect(Collectors.joining());
         String out2 = ("""
                 목록
                 목록?page=2
                 """);
-        final String out = out1 + out2;
+        final String out = AppTestRunner.run(out1 + out2);
 
         assertThat(out)
                 .contains("번호 / 작가 / 명언")
@@ -231,17 +231,15 @@ class AppTest {
                 .contains("10 / 작자미상 10 / 명언 10")
                 .contains("9 / 작자미상 9 / 명언 9")
                 .contains("8 / 작자미상 8 / 명언 8")
-                .doesNotContain("7 / 작자미상 7 / 명언 7")
-                .doesNotContain("6 / 작자미상 6 / 명언 6")
-                .doesNotContain("5 / 작자미상 5 / 명언 5")
-                .doesNotContain("4 / 작자미상 4 / 명언 4")
-                .doesNotContain("3 / 작자미상 3 / 명언 3")
+                .contains("페이지 : [1] / 3")
+                .contains("7 / 작자미상 7 / 명언 7")
+                .contains("6 / 작자미상 6 / 명언 6")
+                .contains("5 / 작자미상 5 / 명언 5")
+                .contains("4 / 작자미상 4 / 명언 4")
+                .contains("3 / 작자미상 3 / 명언 3")
+                .contains("페이지 : [2] / 3")
                 .doesNotContain("2 / 작자미상 2 / 명언 2")
-                .doesNotContain("1 / 작자미상 1 / 명언 1")
-                ;
-
+                .doesNotContain("1 / 작자미상 1 / 명언 1");
     }
-
-
 
 }

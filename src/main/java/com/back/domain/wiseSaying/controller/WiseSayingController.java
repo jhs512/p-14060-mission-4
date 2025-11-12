@@ -2,6 +2,7 @@ package com.back.domain.wiseSaying.controller;
 
 import com.back.AppContext;
 import com.back.Rq;
+import com.back.domain.Page;
 import com.back.domain.wiseSaying.entity.WiseSaying;
 import com.back.domain.wiseSaying.service.WiseSayingService;
 
@@ -31,21 +32,33 @@ public class WiseSayingController {
     public void findAll(Rq rq) {
         String keywordType = rq.getParam("keywordType");
         String keyword = rq.getParam("keyword");
+        //String pagesize = rq.getParam("pagesize");
+        int pageNo = rq.getParamAsInt("page");
+        Page page = new Page();
+        if (pageNo != -1){
+            page.setPageNo(pageNo);
+        }
+
         List<WiseSaying> wiseSayings = new ArrayList<>();
 
-
         if(!keywordType.isEmpty() && !keyword.isEmpty()){
-            wiseSayings = wiseSayingService.findKeywordList(keywordType,keyword);
+            wiseSayings = wiseSayingService.findKeywordList(keywordType,keyword,page);
             System.out.printf("검색타입 : %s\n",keywordType);
             System.out.printf("검색어 : %s\n",keyword);
         }else{
-            wiseSayings = wiseSayingService.findAll();
+            wiseSayings = wiseSayingService.findAll(page);
         }
 
         System.out.println("번호 / 작가 / 명언");
         for (WiseSaying w : wiseSayings){
-            System.out.printf("%s / %s / %s",w.getId(),w.getAuthor(),w.getContent());
+            System.out.printf("%s / %s / %s\n",w.getId(),w.getAuthor(),w.getContent());
         }
+
+        int wiseSayingSize = wiseSayingService.findAll().size();
+        System.out.printf("페이지 : [%s] / %s\n",
+                page.getPageNo(),
+                (int) Math.ceil((double) wiseSayingSize /page.getPageSize()));
+
     }
 
     public void delete(Rq rq) {

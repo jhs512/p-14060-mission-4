@@ -2,6 +2,7 @@ package com.back.domain.wiseSaying.service;
 
 import com.back.AppContext;
 import com.back.Rq;
+import com.back.domain.Page;
 import com.back.domain.wiseSaying.entity.WiseSaying;
 import com.back.domain.wiseSaying.repository.WiseSayingRepository;
 
@@ -18,6 +19,9 @@ public class WiseSayingService {
         return w;
     }
 
+    public List<WiseSaying> findAll(Page page) {
+        return wiseSayingRepository.findAll(page);
+    }
     public List<WiseSaying> findAll() {
         return wiseSayingRepository.findAll();
     }
@@ -41,7 +45,7 @@ public class WiseSayingService {
         //wiseSayingRepository.update(newW);
     }
 
-    public List<WiseSaying> findKeywordList(String keywordType, String keyword) {
-        return wiseSayingRepository.findKeywordList(keywordType,keyword);
+    public List<WiseSaying> findKeywordList(String keywordType, String keyword,Page page) {
+        return wiseSayingRepository.findKeywordList(keywordType,keyword,page);
     }
 }

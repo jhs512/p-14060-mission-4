@@ -1,5 +1,6 @@
 package com.back.domain.wiseSaying.repository;
 
+import com.back.domain.Page;
 import com.back.domain.wiseSaying.entity.WiseSaying;
 
 import java.util.ArrayList;
@@ -15,6 +16,14 @@ public class WiseSayingRepository {
         wiseSayings.add(w);
     }
 
+    public List<WiseSaying> findAll(Page page) {
+        return wiseSayings
+                .stream()
+                .sorted(Comparator.comparing(WiseSaying::getId).reversed())
+                .skip((long) (page.getPageNo() - 1) *page.getPageSize())
+                .limit(page.getPageSize())
+                .toList();
+    }
     public List<WiseSaying> findAll() {
         return wiseSayings
                 .stream()
@@ -35,7 +44,7 @@ public class WiseSayingRepository {
     }
 
 
-    public List<WiseSaying> findKeywordList(String keywordType, String keyword) {
+    public List<WiseSaying> findKeywordList(String keywordType, String keyword,Page page) {
         return wiseSayings
                 .stream()
                 .filter(w->{
@@ -48,6 +57,8 @@ public class WiseSayingRepository {
                     }
                 })
                 .sorted(Comparator.comparing(WiseSaying::getId).reversed())
+                .skip((long) (page.getPageNo() - 1) *page.getPageSize())
+                .limit(page.getPageSize())
                 .toList();
     }
 }
