@@ -29,4 +29,13 @@ public class FileUtil {
     public static String read(String path) {
         return "";
     }
+
+    public static void mkdir(String tempPath) {
+    }
+
+    public static void rmdir(String tempPath) {
+    }
+
+    public static void deleteFiles(String tempPath) {
+    }
 }

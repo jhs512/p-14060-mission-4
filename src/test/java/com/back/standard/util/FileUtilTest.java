@@ -1,7 +1,6 @@
 package com.back.standard.util;
 
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -10,6 +9,21 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
 
 class FileUtilTest {
+    private static final String tempPath = "/temp";
+
+    @BeforeAll
+    static void setFileDir(){
+        FileUtil.mkdir(tempPath);
+    }
+    @AfterAll
+    static void rmFileDIr(){
+        FileUtil.rmdir(tempPath);
+    }
+//    @AfterEach
+//    void rmFile(){
+//        FileUtil.deleteFiles(tempPath);
+//    }
+
     @Test
     @DisplayName("mapToJson")
     void t1 (){
@@ -51,7 +65,7 @@ class FileUtilTest {
     @Test
     @DisplayName("파일생성")
     void t3 (){
-        String path = "";
+        String path = tempPath;
         FileUtil.write(path,"");
         assertThat(FileUtil.exist(path)).isTrue();
     }
@@ -59,7 +73,7 @@ class FileUtilTest {
     @Test
     @DisplayName("파일삭제")
     void t4 (){
-        String path = "";
+        String path = tempPath;
         FileUtil.delete(path,"");
         assertThat(FileUtil.notExist(path)).isTrue();
     }
@@ -67,7 +81,7 @@ class FileUtilTest {
     @Test
     @DisplayName("파일생성2")
     void t5 (){
-        String path = "";
+        String path = tempPath;
         Map<String,Object> w = new HashMap<>();
         w.put("id",1);
         w.put("content","현재를 사랑하라.");
