@@ -48,8 +48,6 @@ public class WiseSayingFileRepository implements  WiseSayingRepository{
         }else{
             return null;
         }
-
-
     }
 
     @Override
@@ -60,5 +58,16 @@ public class WiseSayingFileRepository implements  WiseSayingRepository{
     @Override
     public List<WiseSaying> findKeywordList(String keywordType, String keyword, Page page) {
         return List.of();
+    }
+
+    @Override
+    public void update(WiseSaying w,String new_content, String new_author) {
+        WiseSaying rs = findWiseSayingById(w.getId());
+        rs.setAuthor(new_author);
+        rs.setContent(new_content);
+        FileUtil.write(
+                dbPath+"/%s.json".formatted(rs.getId()),
+                FileUtil.mapToJson(rs.toMap())
+                );
     }
 }

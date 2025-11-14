@@ -71,10 +71,10 @@ public class WiseSayingMemoryRepository implements WiseSayingRepository {
     }
 
     @Override
-    public void update(WiseSaying w) {
+    public void update(WiseSaying w,String new_content,String new_author) {
         WiseSaying r = findWiseSayingById(w.getId());
-        r.setContent(w.getContent());
-        r.setAuthor(w.getAuthor());
+        r.setContent(new_content);
+        r.setAuthor(new_author);
     }
 
 }

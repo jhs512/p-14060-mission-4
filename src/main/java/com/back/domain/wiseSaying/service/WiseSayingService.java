@@ -39,7 +39,7 @@ public class WiseSayingService {
     }
 
     public void update(WiseSaying w, String new_content, String new_author) {
-        wiseSayingRepository.update(w);
+        wiseSayingRepository.update(w,new_content,new_author);
     }
 
     public List<WiseSaying> findKeywordList(String keywordType, String keyword,Page page) {
