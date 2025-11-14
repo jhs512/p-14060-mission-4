@@ -6,6 +6,7 @@ import com.back.standard.util.FileUtil;
 
 import java.io.File;
 import java.util.List;
+import java.util.Map;
 
 public class WiseSayingFileRepository implements  WiseSayingRepository{
     private final String dbPath = "db/wiseSaying";
@@ -35,12 +36,23 @@ public class WiseSayingFileRepository implements  WiseSayingRepository{
 
     @Override
     public WiseSaying findWiseSayingById(int id) {
-        return null;
+        String s = FileUtil.read(dbPath + "/%s.json".formatted(id));
+        Map<String,Object> map = FileUtil.jsonToMap(s);
+        if (map.containsKey("id") && map.containsKey("content") && map.containsKey("author")){
+            return new WiseSaying(
+                    (int)map.get("id"),
+                    (String)map.get("content"),
+                    (String) map.get("author"));
+        }else{
+            return null;
+        }
+
+
     }
 
     @Override
     public void delete(WiseSaying w) {
-        FileUtil.delete(dbPath+"%s".formatted(w.getId()));
+        FileUtil.delete(dbPath+"/%s.json".formatted(w.getId()));
     }
 
     @Override
