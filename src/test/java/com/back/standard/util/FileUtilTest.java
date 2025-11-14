@@ -92,7 +92,7 @@ class FileUtilTest {
     @DisplayName("파일삭제")
     void t4 (){
         String path = tempPath;
-        FileUtil.delete(path,"");
+        FileUtil.delete(path);
         assertThat(FileUtil.notExist(path)).isTrue();
     }
 

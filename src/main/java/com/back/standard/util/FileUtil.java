@@ -71,7 +71,12 @@ public class FileUtil {
         }
     }
 
-    public static void delete(String path, String s) {
+    public static void delete(String path) {
+        try{
+            Files.delete(Paths.get(path));
+        }catch (IOException e){
+            throw new RuntimeException(e);
+        }
     }
 
     public static String read(String path) {
