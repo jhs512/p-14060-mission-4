@@ -39,7 +39,7 @@ class FileUtilTest {
     void t0_2 (){
         FileUtil.rmdir(tempPath);
         Path path = Paths.get(tempPath);
-        assertThat(Files.exists(path)).isFalse();
+        assertThat(Files.notExists(path)).isTrue();
     }
 
     @Test

@@ -2,13 +2,10 @@ package com.back.standard.util;
 
 import java.io.File;
 import java.io.IOException;
-import java.nio.channels.ScatteringByteChannel;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class FileUtil {
@@ -80,7 +77,13 @@ public class FileUtil {
     }
 
     public static String read(String path) {
-        return "";
+        String s ="";
+        try{
+            s = Files.readString(Paths.get(path));
+        }catch (IOException e){
+            throw new RuntimeException(e);
+        }
+        return s;
     }
 
     public static void mkdir(String tempPath) {
@@ -99,7 +102,7 @@ public class FileUtil {
             deleteFiles(tempPath);
             Files.delete(path);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            return;
         }
     }
 
