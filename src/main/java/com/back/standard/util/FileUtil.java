@@ -55,14 +55,15 @@ public class FileUtil {
     }
 
     public static boolean exist(String path) {
-        return true;
+        return Files.exists(Paths.get(path));
     }
 
     public static boolean notExist(String path) {
         return false;
     }
 
-    public static void write(String path, String s) {
+    public static void write(String path) {
+
     }
 
     public static void delete(String path, String s) {
