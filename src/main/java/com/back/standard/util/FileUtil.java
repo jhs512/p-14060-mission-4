@@ -21,8 +21,37 @@ public class FileUtil {
                 """.formatted(w.get("id"),w.get("content"),w.get("author")).stripIndent().trim();
     }
 
-    public static Map<String, Object> jsonToMap(String in) {
-        return Map.of();
+    public static Map<String, Object> jsonToMap(String in){
+//        String in = """
+//                    {
+//                        "id" : 1,
+//                        "content" : "현재를 사랑하라.",
+//                        "author" : "작자미상"
+//                    }
+//                    """.stripIndent().trim();
+        Map<String,Object> w = new HashMap<>();
+
+        String[] pairs = in.trim().substring(1,in.length()-1).trim().split(",");
+        for(String pair : pairs){
+            String[] keyValue = pair.split(":",2);
+            if(keyValue.length == 2){
+
+                String key = keyValue[0].trim().replace("\"", ""); // 키에서 따옴표 제거
+                String value = keyValue[1].trim().replace("\"", ""); // 값에서 따옴표 제거
+
+                Object finalValue;
+                String regex = "\\d+";
+                if(value.matches(regex)){
+                    finalValue = Integer.valueOf(value);
+                }else{
+                    finalValue = value;
+                }
+
+                w.put(key,finalValue);
+            }
+        }
+
+        return w;
     }
 
     public static boolean exist(String path) {
