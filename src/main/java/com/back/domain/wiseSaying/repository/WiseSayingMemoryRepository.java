@@ -69,4 +69,12 @@ public class WiseSayingMemoryRepository implements WiseSayingRepository {
                 .limit(page.getPageSize())
                 .toList();
     }
+
+    @Override
+    public void update(WiseSaying w) {
+        WiseSaying r = findWiseSayingById(w.getId());
+        r.setContent(w.getContent());
+        r.setAuthor(w.getAuthor());
+    }
+
 }

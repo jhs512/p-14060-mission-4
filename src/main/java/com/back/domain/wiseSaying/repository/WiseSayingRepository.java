@@ -17,4 +17,7 @@ public interface WiseSayingRepository {
     void delete(WiseSaying w);
 
     List<WiseSaying> findKeywordList(String keywordType, String keyword, Page page);
+
+    void update(WiseSaying w);
+
 }

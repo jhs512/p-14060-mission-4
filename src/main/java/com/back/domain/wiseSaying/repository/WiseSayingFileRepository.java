@@ -31,11 +31,13 @@ public class WiseSayingFileRepository implements  WiseSayingRepository{
 
     @Override
     public List<WiseSaying> findAll() {
+        //FileUtil.readDir();
         return List.of();
     }
 
     @Override
     public WiseSaying findWiseSayingById(int id) {
+        if (!FileUtil.exist(dbPath + "/%s.json".formatted(id))) return null;
         String s = FileUtil.read(dbPath + "/%s.json".formatted(id));
         Map<String,Object> map = FileUtil.jsonToMap(s);
         if (map.containsKey("id") && map.containsKey("content") && map.containsKey("author")){

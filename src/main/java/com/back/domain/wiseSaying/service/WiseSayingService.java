@@ -38,10 +38,8 @@ public class WiseSayingService {
         return wiseSayingRepository.findWiseSayingById(id);
     }
 
-    public void update(WiseSaying oldW, WiseSaying newW) {
-        oldW.setAuthor(newW.getAuthor());
-        oldW.setContent(newW.getContent());
-        //wiseSayingRepository.update(newW);
+    public void update(WiseSaying w, String new_content, String new_author) {
+        wiseSayingRepository.update(w);
     }
 
     public List<WiseSaying> findKeywordList(String keywordType, String keyword,Page page) {

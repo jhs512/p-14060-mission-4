@@ -86,8 +86,7 @@ public class WiseSayingController {
         System.out.print("작가 : ");
         String new_author = sc.nextLine();
 
-        WiseSaying new_w = new WiseSaying(id,new_content,new_author);
-        wiseSayingService.update(w,new_w);
+        wiseSayingService.update(w,new_content,new_author);
 
     }
 }
