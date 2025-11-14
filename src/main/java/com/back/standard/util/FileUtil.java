@@ -3,6 +3,7 @@ package com.back.standard.util;
 import java.io.File;
 import java.io.IOException;
 import java.nio.channels.ScatteringByteChannel;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -59,11 +60,15 @@ public class FileUtil {
     }
 
     public static boolean notExist(String path) {
-        return false;
+        return !Files.exists(Paths.get(path));
     }
 
-    public static void write(String path) {
-
+    public static void write(String path,String content) {
+        try{
+            Files.writeString(Paths.get(path), content);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public static void delete(String path, String s) {

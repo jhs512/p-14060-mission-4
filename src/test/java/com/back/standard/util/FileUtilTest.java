@@ -84,7 +84,7 @@ class FileUtilTest {
     @DisplayName("파일생성")
     void t3 (){
         String path = tempPath + "test.txt";
-        FileUtil.write(path);
+        FileUtil.write(path,"");
         assertThat(FileUtil.exist(path)).isTrue();
     }
 
@@ -106,7 +106,7 @@ class FileUtilTest {
         w.put("author","작자미상");
 
         String in = FileUtil.mapToJson(w);
-        FileUtil.write(path);
+        FileUtil.write(path,in);
 
         assertThat(FileUtil.exist(path)).isTrue();
 
