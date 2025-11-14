@@ -6,12 +6,19 @@ import java.nio.channels.ScatteringByteChannel;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class FileUtil {
     public static String mapToJson(Map<String, Object> w) {
-        return "";
+        return """
+                {
+                    "id" : %s,
+                    "content" : "%s",
+                    "author" : "%s"
+                }
+                """.formatted(w.get("id"),w.get("content"),w.get("author")).stripIndent().trim();
     }
 
     public static Map<String, Object> jsonToMap(String in) {
