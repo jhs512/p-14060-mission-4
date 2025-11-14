@@ -4,6 +4,7 @@ import com.back.domain.Page;
 import com.back.domain.wiseSaying.entity.WiseSaying;
 import com.back.standard.util.FileUtil;
 
+import java.io.File;
 import java.util.List;
 
 public class WiseSayingFileRepository implements  WiseSayingRepository{
@@ -16,8 +17,10 @@ public class WiseSayingFileRepository implements  WiseSayingRepository{
     @Override
     public void create(WiseSaying w) {
         int lastId = getLastId();
-        FileUtil.write(dbPath + "/%s.json".formatted(lastId)
+        w.setId(lastId+1);
+        FileUtil.write(dbPath + "/%s.json".formatted(lastId+1)
                 ,FileUtil.mapToJson(w.toMap()));
+        FileUtil.write(dbPath + "/lastId.txt",String.valueOf(lastId+1));
     }
 
     @Override
@@ -37,7 +40,7 @@ public class WiseSayingFileRepository implements  WiseSayingRepository{
 
     @Override
     public void delete(WiseSaying w) {
-
+        FileUtil.delete(dbPath+"%s".formatted(w.getId()));
     }
 
     @Override

@@ -3,7 +3,6 @@ package com.back.domain.wiseSaying.service;
 import com.back.AppContext;
 import com.back.domain.Page;
 import com.back.domain.wiseSaying.entity.WiseSaying;
-import com.back.domain.wiseSaying.repository.WiseSayingMemoryRepository;
 import com.back.domain.wiseSaying.repository.WiseSayingRepository;
 
 import java.util.List;

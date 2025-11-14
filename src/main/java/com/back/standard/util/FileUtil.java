@@ -125,12 +125,17 @@ public class FileUtil {
     }
 
     public static int getLastId(String path) {
-        String s ="";
-        try{
-            s = Files.readString(Paths.get(path));
-        }catch (IOException e){
-            throw new RuntimeException(e);
+        int rs = 0;
+        if (Files.exists(Paths.get(path))){
+            try{
+                rs = Integer.parseInt(Files.readString(Paths.get(path)));
+            }catch (IOException e){
+                throw new RuntimeException(e);
+            }
+        }else{
+            write(path,"0");
         }
-        return Integer.parseInt(s);
+
+        return rs;
     }
 }
