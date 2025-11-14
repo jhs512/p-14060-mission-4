@@ -123,4 +123,14 @@ public class FileUtil {
             }
         }
     }
+
+    public static int getLastId(String path) {
+        String s ="";
+        try{
+            s = Files.readString(Paths.get(path));
+        }catch (IOException e){
+            throw new RuntimeException(e);
+        }
+        return Integer.parseInt(s);
+    }
 }

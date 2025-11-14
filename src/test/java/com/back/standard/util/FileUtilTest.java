@@ -120,4 +120,14 @@ class FileUtilTest {
                 """.stripIndent().trim());
     }
 
+    @Test
+    @DisplayName("getLastId")
+    void t6 (){
+        String idPath = tempPath+"/lasId.txt";
+        FileUtil.write(idPath,"0");
+
+        int lastId = FileUtil.getLastId(idPath);
+        assertThat(lastId).isEqualTo(0);
+    }
+
 }
