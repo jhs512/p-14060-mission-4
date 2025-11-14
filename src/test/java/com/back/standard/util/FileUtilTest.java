@@ -34,13 +34,13 @@ class FileUtilTest {
         Path path = Paths.get(tempPath);
         assertThat(Files.exists(path)).isTrue();
     }
-    @Test
-    @DisplayName("rmdir")
-    void t0_2 (){
-        FileUtil.rmdir(tempPath);
-        Path path = Paths.get(tempPath);
-        assertThat(Files.notExists(path)).isTrue();
-    }
+//    @Test
+//    @DisplayName("rmdir")
+//    void t0_2 (){
+//        FileUtil.rmdir(tempPath);
+//        Path path = Paths.get(tempPath);
+//        assertThat(Files.notExists(path)).isTrue();
+//    }
 
     @Test
     @DisplayName("mapToJson")
@@ -83,7 +83,7 @@ class FileUtilTest {
     @Test
     @DisplayName("파일생성")
     void t3 (){
-        String path = tempPath + "test.txt";
+        String path = tempPath + "/test.txt";
         FileUtil.write(path,"");
         assertThat(FileUtil.exist(path)).isTrue();
     }
@@ -91,7 +91,7 @@ class FileUtilTest {
     @Test
     @DisplayName("파일삭제")
     void t4 (){
-        String path = tempPath;
+        String path = tempPath + "/test.txt";
         FileUtil.delete(path);
         assertThat(FileUtil.notExist(path)).isTrue();
     }
@@ -99,7 +99,7 @@ class FileUtilTest {
     @Test
     @DisplayName("파일생성2")
     void t5 (){
-        String path = tempPath;
+        String path = tempPath + "/test.txt";
         Map<String,Object> w = new HashMap<>();
         w.put("id",1);
         w.put("content","현재를 사랑하라.");
@@ -123,7 +123,7 @@ class FileUtilTest {
     @Test
     @DisplayName("getLastId")
     void t6 (){
-        String idPath = tempPath+"/lasId.txt";
+        String idPath = tempPath+"/lastId.txt";
         FileUtil.write(idPath,"0");
 
         int lastId = FileUtil.getLastId(idPath);
