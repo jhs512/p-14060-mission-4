@@ -27,8 +27,8 @@ public class WiseSaying {
 
     public WiseSaying(Map<String, Object> map) {
         this.id = (int) map.get("id");
-        this.content = (String) map.get("content");
-        this.author = (String) map.get("author");
+        this.content = String.valueOf(map.get("content"));
+        this.author = String.valueOf(map.get("author"));
     }
 
 

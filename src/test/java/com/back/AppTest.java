@@ -12,19 +12,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 class AppTest {
     private static final String tempPath = "db/wiseSaying";
 
-    @BeforeAll
-    static void setFileDir(){
-        FileUtil.mkdir(tempPath);
-    }
-
-    @AfterAll
-    static void rmFileDIr(){
-        FileUtil.rmdir(tempPath);
-    }
     @AfterEach
     void rmNewFileDIr(){
-        FileUtil.rmdir(tempPath);
-        FileUtil.mkdir(tempPath);
+        FileUtil.deleteFiles(tempPath);
     }
 
 

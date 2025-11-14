@@ -34,7 +34,7 @@ public class FileUtil {
 //                    }
 //                    """.stripIndent().trim();
         Map<String,Object> w = new HashMap<>();
-
+        String trimString = in.trim();
         String[] pairs = in.trim().substring(1,in.length()-1).trim().split(",");
         for(String pair : pairs){
             String[] keyValue = pair.split(":",2);
