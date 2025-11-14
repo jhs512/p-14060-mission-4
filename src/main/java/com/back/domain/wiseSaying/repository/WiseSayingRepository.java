@@ -2,6 +2,7 @@ package com.back.domain.wiseSaying.repository;
 
 import com.back.domain.Page;
 import com.back.domain.wiseSaying.entity.WiseSaying;
+import com.back.standard.util.FileUtil;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -11,9 +12,13 @@ import java.util.stream.Collectors;
 public class WiseSayingRepository {
     private final List<WiseSaying> wiseSayings = new ArrayList<>();
     private int lastId = 0;
+    private final String dbPath = "db/wiseSaying";
+
     public void create(WiseSaying w) {
         w.setId(++lastId);
         wiseSayings.add(w);
+        FileUtil.write(dbPath + "/%s.json".formatted(lastId)
+                ,FileUtil.mapToJson(w.toMap()));
     }
 
     public List<WiseSaying> findAll(Page page) {

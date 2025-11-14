@@ -2,6 +2,9 @@ package com.back.domain.wiseSaying.entity;
 
 import lombok.*;
 
+import java.util.HashMap;
+import java.util.Map;
+
 @Getter
 @Setter
 @ToString
@@ -23,4 +26,11 @@ public class WiseSaying {
     }
 
 
+    public Map<String, Object> toMap() {
+        Map<String,Object> w = new HashMap<>();
+        w.put("id",id);
+        w.put("author",author);
+        w.put("content",content);
+        return w;
+    }
 }
