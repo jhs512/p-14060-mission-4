@@ -1,12 +1,18 @@
 package com.back.standard.util;
 
+import com.back.domain.wiseSaying.entity.WiseSaying;
+
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.HashMap;
+import java.util.*;
+import java.util.stream.Collectors;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.*;
 
 public class FileUtil {
     public static String mapToJson(Map<String, Object> w) {
@@ -137,5 +143,20 @@ public class FileUtil {
         }
 
         return rs;
+    }
+
+    public static List<WiseSaying> readDir(String path) {
+        Path dirPath = Paths.get(path);
+        File directory = dirPath.toFile();
+
+        if (!directory.isDirectory()) {
+            return List.of();
+        }
+
+        return  Arrays.stream(Objects.requireNonNull(directory.listFiles()))
+                .filter(f->f.getName().endsWith(".json"))
+                .map(File::getPath)
+                .map(s-> new WiseSaying(FileUtil.jsonToMap(FileUtil.read(s))))
+                .toList();
     }
 }

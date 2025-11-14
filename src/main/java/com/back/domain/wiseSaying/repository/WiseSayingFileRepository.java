@@ -5,8 +5,11 @@ import com.back.domain.wiseSaying.entity.WiseSaying;
 import com.back.standard.util.FileUtil;
 
 import java.io.File;
+import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.*;
 
 public class WiseSayingFileRepository implements  WiseSayingRepository{
     private final String dbPath = "db/wiseSaying";
@@ -26,13 +29,18 @@ public class WiseSayingFileRepository implements  WiseSayingRepository{
 
     @Override
     public List<WiseSaying> findAll(Page page) {
-        return List.of();
+
+        return findAll()
+                .stream()
+                .sorted(Comparator.comparing(WiseSaying::getId).reversed())
+                .skip((long) (page.getPageNo() - 1) *page.getPageSize())
+                .limit(page.getPageSize())
+                .toList();
     }
 
     @Override
     public List<WiseSaying> findAll() {
-        //FileUtil.readDir();
-        return List.of();
+        return FileUtil.readDir(dbPath);
     }
 
     @Override
@@ -41,10 +49,7 @@ public class WiseSayingFileRepository implements  WiseSayingRepository{
         String s = FileUtil.read(dbPath + "/%s.json".formatted(id));
         Map<String,Object> map = FileUtil.jsonToMap(s);
         if (map.containsKey("id") && map.containsKey("content") && map.containsKey("author")){
-            return new WiseSaying(
-                    (int)map.get("id"),
-                    (String)map.get("content"),
-                    (String) map.get("author"));
+            return new WiseSaying(map);
         }else{
             return null;
         }
@@ -57,7 +62,21 @@ public class WiseSayingFileRepository implements  WiseSayingRepository{
 
     @Override
     public List<WiseSaying> findKeywordList(String keywordType, String keyword, Page page) {
-        return List.of();
+        return findAll()
+                .stream()
+                .filter(w->{
+                    if (keywordType.equals("content")) {
+                        return w.getContent().contains(keyword);
+                    }else if (keywordType.equals("author")) {
+                        return w.getAuthor().contains(keyword);
+                    }else{
+                        return false;
+                    }
+                })
+                .sorted(Comparator.comparing(WiseSaying::getId).reversed())
+                .skip((long) (page.getPageNo() - 1) *page.getPageSize())
+                .limit(page.getPageSize())
+                .toList();
     }
 
     @Override
