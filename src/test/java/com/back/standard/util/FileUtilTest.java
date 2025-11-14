@@ -2,6 +2,9 @@ package com.back.standard.util;
 
 import org.junit.jupiter.api.*;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -9,20 +12,35 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
 
 class FileUtilTest {
-    private static final String tempPath = "/temp";
+    private static final String tempPath = "temp";
 
     @BeforeAll
     static void setFileDir(){
         FileUtil.mkdir(tempPath);
     }
+
     @AfterAll
     static void rmFileDIr(){
         FileUtil.rmdir(tempPath);
     }
+
 //    @AfterEach
 //    void rmFile(){
 //        FileUtil.deleteFiles(tempPath);
 //    }
+    @Test
+    @DisplayName("mkdir")
+    void t0_1 (){
+        Path path = Paths.get(tempPath);
+        assertThat(Files.exists(path)).isTrue();
+    }
+    @Test
+    @DisplayName("rmdir")
+    void t0_2 (){
+        FileUtil.rmdir(tempPath);
+        Path path = Paths.get(tempPath);
+        assertThat(Files.exists(path)).isFalse();
+    }
 
     @Test
     @DisplayName("mapToJson")

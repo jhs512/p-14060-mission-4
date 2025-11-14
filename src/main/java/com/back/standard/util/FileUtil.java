@@ -1,5 +1,11 @@
 package com.back.standard.util;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.channels.ScatteringByteChannel;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
 import java.util.Map;
 
@@ -31,11 +37,40 @@ public class FileUtil {
     }
 
     public static void mkdir(String tempPath) {
-    }
+        try{
+            Path path = Paths.get(tempPath);
+            Files.createDirectories(path);
 
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    //빈디렉토리 삭제
     public static void rmdir(String tempPath) {
+        try{
+            Path path = Paths.get(tempPath);
+            deleteFiles(tempPath);
+            Files.delete(path);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public static void deleteFiles(String tempPath) {
+        File directory = new File(tempPath);
+        File[] files = directory.listFiles(); // 반환 타입: File[]
+
+        if (files == null) {
+            // 경로가 디렉토리가 아니거나 접근할 수 없을 때
+            return;
+        }
+
+        for( File file : files){
+            try{
+                Files.delete(file.toPath());
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
     }
 }
